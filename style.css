@@ -1,0 +1,499 @@
+/* Estilos gerais */
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: #e9eff8;
+  font-family: Arial;
+  color: #1f2a3a;
+}
+
+button,
+input,
+select,
+textarea {
+  font-family: Arial;
+}
+
+button {
+  cursor: pointer;
+}
+
+/* Cabeçalho */
+.topo {
+  background: #17243a;
+  color: white;
+  padding: 10px;
+}
+
+.marca {
+  display: inline-block;
+}
+
+.logo {
+  width: 40px;
+  height: 40px;
+  background: #1f5fcb;
+  display: inline-block;
+  text-align: center;
+  line-height: 40px;
+  margin-right: 5px;
+}
+
+.versao {
+  color: #ffffff;
+  font-size: 11px;
+}
+
+.topo-direita {
+  float: right;
+  margin-top: 5px;
+}
+
+.modo,
+.turno {
+  font-size: 11px;
+  margin-left: 5px;
+}
+
+.modo {
+  background: #d98b16;
+  border: 0;
+  color: white;
+  padding: 5px;
+}
+
+/* Abas */
+.abas {
+  background: #1c2f4b;
+  padding: 5px;
+}
+
+.aba {
+  background: #1c2f4b;
+  border: 1px solid #304358;
+  color: #dfe7f3;
+  padding: 8px;
+  margin-right: 2px;
+}
+
+.aba.ativa {
+  background: #2c67cf;
+  color: white;
+  font-weight: bold;
+}
+
+.bolinha {
+  background: #311c1d;
+  color: white;
+  padding: 2px 5px;
+}
+
+/* Conteúdo */
+main {
+  width: 95%;
+  margin: 10px auto;
+}
+
+.tela {
+  display: none;
+}
+
+.tela.ativa {
+  display: block;
+}
+
+h1 {
+  margin: 5px 0 2px;
+  font-size: 24px;
+}
+
+.subtitulo {
+  margin: 0 0 15px;
+  color: #718096;
+}
+
+/* Aviso */
+.aviso {
+  border: 2px solid #dc3545;
+  background: #fff1f1;
+  padding: 10px;
+  margin: 10px 0;
+}
+
+.icone-vermelho {
+  width: 30px;
+  height: 30px;
+  background: #cb3038;
+  color: white;
+  text-align: center;
+  line-height: 30px;
+  display: inline-block;
+  margin-right: 10px;
+}
+
+.aviso-texto {
+  display: inline-block;
+  width: 70%;
+}
+
+.aviso-texto b {
+  color: #bd1f29;
+  font-size: 12px;
+}
+
+.aviso-texto h3 {
+  margin: 4px 0;
+  font-size: 16px;
+}
+
+.aviso-texto p {
+  margin: 0;
+  font-size: 13px;
+}
+
+.botoes-aviso {
+  float: right;
+}
+
+.botoes-aviso button,
+.acoes-card button,
+.azul-grande,
+.voltar {
+  border: 1px solid #ccd3dc;
+  background: white;
+  padding: 8px;
+}
+
+.botoes-aviso .vermelho,
+.acoes-card .abrir {
+  background: #c82d36;
+  color: white;
+}
+
+/* Indicadores */
+.indicadores {
+  margin: 10px 0;
+}
+
+.indicador {
+  width: 23%;
+  height: 100px;
+  background: white;
+  border: 1px solid #dfe4ea;
+  display: inline-block;
+  margin-right: 1%;
+  padding: 10px;
+  vertical-align: top;
+}
+
+.indicador span {
+  font-size: 12px;
+}
+
+.indicador b {
+  display: block;
+  font-size: 24px;
+  margin: 8px 0;
+}
+
+.indicador small {
+  color: #7b8797;
+}
+
+.verde {
+  color: #168d55;
+}
+
+.laranja,
+.tag-atencao {
+  color: #d89d20;
+}
+
+.vermelho-texto,
+.tag-falha {
+  color: #c72832;
+}
+
+/* Filtros */
+.filtros {
+  background: white;
+  border: 1px solid #dfe4ea;
+  padding: 8px;
+  margin-bottom: 10px;
+}
+
+.filtros input,
+.filtros select {
+  width: 35%;
+  padding: 6px;
+  border: 1px solid gray;
+}
+
+.status-filtro {
+  margin: 12px 0;
+}
+
+.status-filtro button {
+  border: 1px solid #cbd3dd;
+  background: white;
+  padding: 6px;
+  margin: 5px 2px;
+}
+
+.status-filtro .selecionado {
+  background: #263b58;
+  color: white;
+}
+
+/* Cards */
+.cards {
+  width: 100%;
+}
+
+.card {
+  width: 31%;
+  min-height: 230px;
+  background: white;
+  border: 2px solid #dfe4ea;
+  display: inline-block;
+  margin: 5px 1% 5px 0;
+  padding: 10px;
+  vertical-align: top;
+}
+
+.card.falha {
+  border-color: #dc3545;
+  background: #fffafb;
+}
+
+.card.atencao {
+  border-color: #e2a329;
+  background: #fffdf5;
+}
+
+.card.ok {
+  border-color: #28a96b;
+}
+
+.card-topo {
+  border-bottom: 1px solid #edf0f3;
+  margin-bottom: 5px;
+}
+
+.card-topo span,
+.card-topo b {
+  font-size: 11px;
+}
+
+.card-topo b {
+  float: right;
+}
+
+.tag-falha {
+  color: #c72832;
+}
+
+.tag-atencao {
+  color: #c88b13;
+}
+
+.tag-ok {
+  color: #168d55;
+}
+
+.card h3 {
+  font-size: 15px;
+}
+
+.card p {
+  height: 45px;
+  font-size: 12px;
+}
+
+.dados {
+  background: #f5f7fa;
+  border: 1px solid #edf0f3;
+  text-align: center;
+}
+
+.dados div {
+  width: 32%;
+  display: inline-block;
+}
+
+.dados small {
+  display: block;
+}
+
+.acoes-card {
+  margin-top: 10px;
+}
+
+.acoes-card button {
+  border: 1px solid #ccd3dc;
+  border-radius: 5px;
+  background-color: white;
+  padding: 7px 12px;
+}
+
+.acoes-card .abrir {
+  background-color: #c82d36;
+  color: white;
+  border-color: #c82d36;
+}
+
+.acoes-card .azul {
+  background: #2d66bd;
+  color: white;
+}
+
+/* Detalhes */
+.mini-topo {
+  background: #eef3f8;
+  border: 1px solid #dde4ec;
+  padding: 8px;
+  margin-bottom: 12px;
+}
+
+.voltar {
+  margin: 10px 0;
+}
+
+.ativo-selecionado {
+  background: white;
+  border: 1px solid black;
+  padding: 10px;
+  margin-bottom: 10px;
+  display: grid;
+  grid-template-columns: 70px 1fr auto;
+  align-items: center;
+}
+
+.icone-maquina {
+  width: 60px;
+  height: 60px;
+  background: #22395a;
+  color: white;
+  display: inline-block;
+  text-align: center;
+  line-height: 60px;
+  margin-right: 10px;
+}
+
+.ativo-selecionado div,
+.ativo-selecionado h2,
+.ativo-selecionado p {
+  display: inline-block;
+}
+
+.azul-grande {
+  background: #2d66bd;
+  color: white;
+  border: 0;
+  border-radius: 6px;
+  padding: 11px 16px;
+}
+
+.duas-colunas {
+  width: 100%;
+}
+
+.bloco {
+  width: 48%;
+  background: white;
+  border: 1px solid black;
+  padding: 10px;
+  display: inline-block;
+  vertical-align: top;
+  margin-right: 1%;
+}
+
+.bloco table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.bloco td {
+  border-bottom: 1px solid #edf0f3;
+  padding: 6px;
+}
+
+.bloco label {
+  display: block;
+  margin-top: 8px;
+}
+
+.bloco input,
+.bloco select,
+.bloco textarea {
+  width: 100%;
+  border: 1px solid gray;
+  padding: 7px;
+}
+
+.bloco textarea {
+  height: 80px;
+}
+
+.os-item,
+.post {
+  border: 1px solid #999999;
+  padding: 8px;
+  margin-top: 8px;
+}
+
+.os-item span {
+  float: right;
+  color: red;
+}
+
+/* Tela menor */
+@media (max-width: 700px) {
+  .topo-direita {
+    float: none;
+  }
+
+  .indicador {
+    width: 48%;
+  }
+
+  .card,
+  .bloco {
+    width: 100%;
+  }
+
+  .aviso-texto {
+    width: 100%;
+  }
+
+  .botoes-aviso {
+    float: none;
+  }
+}
+
+@media (max-width: 500px) {
+  .indicadores,
+  .cards {
+    grid-template-columns: 1fr;
+  }
+
+  .filtros {
+    grid-template-columns: 1fr;
+  }
+
+  .ativo-selecionado {
+    grid-template-columns: 55px 1fr;
+  }
+
+  .ativo-selecionado button {
+    grid-column: 1 / 3;
+    margin-top: 10px;
+  }
+
+  .botoes-aviso {
+    flex-direction: column;
+  }
+}

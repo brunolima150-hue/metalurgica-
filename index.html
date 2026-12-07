@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Metalúrgica Industrial</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="topo">
+    <div class="marca">
+      <div class="logo">M</div>
+      <div>
+        <b>METALÚRGICA INDUSTRIAL</b>
+        <div class="versao">Planta Industrial • Soldagem, Estamparia e Montagem</div>
+      </div>
+    </div>
+    <div class="topo-direita">
+      <button class="modo tecnico" type="button">Modo Técnico</button>
+      <button class="modo gestao" type="button">Modo Engenharia</button>
+      <span class="turno">Turno 02 • 20:44</span>
+    </div>
+  </div>
+  <nav class="abas">
+    <button class="aba ativa" data-tela="monitoramento">1. Monitoramento &amp; Alertas <span class="bolinha vermelho">4</span></button>
+    <button class="aba" data-tela="detalhes">2. Detalhe do Robô / Ativo</button>
+    <button class="aba" data-tela="servicos">3. Ordem de Serviço (OS) <span class="bolinha azul">1</span></button>
+    <button class="aba" data-tela="mural">4. Comunicados &amp; Decisões</button>
+  </nav>
+  <main>
+    <section class="tela ativa" id="monitoramento">
+      <h1>Monitoramento da Linha de Produção</h1>
+      <p class="subtitulo">Visão geral dos ativos</p>
+      <div class="aviso">
+        <div class="icone-vermelho">!</div>
+        <div class="aviso-texto">
+          <b>AÇÃO IMEDIATA NECESSÁRIA</b>
+          <h3>Robô Solda Ponto KUKA KR-210 (R-01) — Solda Ponto</h3>
+          <p>Superaquecimento crítico no transformador de solda (84°C). Equipamento bloqueado pelo sistema de segurança.</p>
+        </div>
+        <div class="botoes-aviso">
+          <button class="cinza" data-ir="detalhes">Inspecionar Robô</button>
+          <button class="vermelho" data-ir="servicos">Abrir OS Urgente</button>
+        </div>
+      </div>
+      <div class="indicadores">
+        <div class="indicador"><span>OEE Global da Planta</span><b>78,4%</b><small>Eficiência dos equipamentos</small></div>
+        <div class="indicador"><span>Ativos em Operação (OK)</span><b class="verde">2</b><small>de 5 ativos monitorados</small></div>
+        <div class="indicador"><span>Alertas de Atenção</span><b class="laranja">2</b><small>Variações registradas</small></div>
+        <div class="indicador"><span>Falha / Parada Crítica</span><b class="vermelho-texto">2</b><small>Aguardando intervenção</small></div>
+      </div>
+      <div class="filtros">
+        <input id="busca" type="text" placeholder="Buscar ativo: R-01, KUKA, Prensa...">
+        <select id="setor">
+          <option value="todos">Todos os Setores (4)</option>
+          <option value="solda">Solda</option>
+          <option value="estamparia">Estamparia</option>
+          <option value="pintura">Pintura</option>
+          <option value="montagem">Montagem</option>
+        </select>
+        <button id="limpar" class="cinza">Limpar Filtros</button>
+      </div>
+      <div class="status-filtro">
+        <button class="selecionado" data-status="todos">Todos</button>
+        <button data-status="ok">Ok (Normal)</button>
+        <button data-status="atencao">Atenção</button>
+        <button data-status="falha">Falha Crítica</button>
+      </div>
+      <div class="cards">
+        <article class="card falha" data-status="falha" data-setor="solda">
+          <div class="card-topo"><span>R-01</span><b class="tag-falha">FALHA</b></div>
+          <h3>Robô Solda Ponto KUKA KR-210</h3><small>Setor: Solda Ponto</small>
+          <p>Superaquecimento no transformador de solda (84°C).</p>
+          <div class="dados"><div><small>Temp.</small><b class="vermelho-texto">84°C</b></div><div><small>Carga</small><b>41,3%</b></div><div><small>Vibração</small><b>4,2</b></div></div>
+          <div class="acoes-card"><button class="detalhe" data-ir="detalhes">Detalhes</button><button class="abrir" data-ir="servicos">Abrir OS</button></div>
+        </article>
+        <article class="card atencao" data-status="atencao" data-setor="solda">
+          <div class="card-topo"><span>R-02</span><b class="tag-atencao">ATENÇÃO</b></div>
+          <h3>Robô Solda MIG ABB IRB-2600</h3><small>Setor: Solda MIG</small>
+          <p>Oscilação na vazão de gás de proteção e pressão de linha.</p>
+          <div class="dados"><div><small>Temp.</small><b>70°C</b></div><div><small>Carga</small><b>83%</b></div><div><small>Vibração</small><b>3,1</b></div></div>
+          <div class="acoes-card"><button class="detalhe" data-ir="detalhes">Detalhes</button><button class="abrir azul" data-ir="servicos">Abrir OS</button></div>
+        </article>
+        <article class="card falha" data-status="falha" data-setor="estamparia">
+          <div class="card-topo"><span>P-01</span><b class="tag-falha">FALHA</b></div>
+          <h3>Prensa Hidráulica Schuler 800T</h3><small>Setor: Estamparia</small>
+          <p>Queda abrupta de pressão no circuito hidráulico.</p>
+          <div class="dados"><div><small>Temp.</small><b class="vermelho-texto">89°C</b></div><div><small>Carga</small><b>0%</b></div><div><small>Vibração</small><b>6,8</b></div></div>
+          <div class="acoes-card"><button class="detalhe" data-ir="detalhes">Detalhes</button><button class="abrir" data-ir="servicos">Abrir OS</button></div>
+        </article>
+        <article class="card ok" data-status="ok" data-setor="pintura">
+          <div class="card-topo"><span>C-04</span><b class="tag-ok">OK</b></div>
+          <h3>Cabine de Pintura Eletrostática Dürr</h3><small>Setor: Pintura</small>
+          <p>Processo estável dentro dos parâmetros definidos.</p>
+          <div class="dados"><div><small>Temp.</small><b>26°C</b></div><div><small>Carga</small><b>91,5%</b></div><div><small>Vibração</small><b>1,9</b></div></div>
+          <div class="acoes-card"><button class="detalhe" data-ir="detalhes">Detalhes</button><button class="abrir azul" data-ir="servicos">Abrir OS</button></div>
+        </article>
+        <article class="card ok" data-status="ok" data-setor="montagem">
+          <div class="card-topo"><span>M-05</span><b class="tag-ok">OK</b></div>
+          <h3>Robô Montagem MIG Motoman</h3><small>Setor: Montagem</small>
+          <p>Ciclo normal e alinhamento dentro da tolerância.</p>
+          <div class="dados"><div><small>Temp.</small><b>52°C</b></div><div><small>Carga</small><b>88,2%</b></div><div><small>Vibração</small><b>2,9</b></div></div>
+          <div class="acoes-card"><button class="detalhe" data-ir="detalhes">Detalhes</button><button class="abrir azul" data-ir="servicos">Abrir OS</button></div>
+        </article>
+      </div>
+    </section>
+    <section class="tela" id="detalhes">
+      <div class="mini-topo">Visão Técnica de Manutenção — Tablet Chão de Fábrica</div>
+      <button class="voltar" data-ir="monitoramento">← Voltar ao Monitoramento</button>
+      <div class="ativo-selecionado"><div class="icone-maquina">R-01</div><div><small>R-01</small><h2>Robô Solda Ponto KUKA KR-210</h2><p>Célula principal de montagem do chassi</p></div><button class="azul-grande" data-ir="servicos">Abrir Ordem de Serviço</button></div>
+      <div class="duas-colunas">
+        <div class="bloco"><h3>Especificações Técnicas</h3><table><tr><td>Fabricante</td><td>KUKA Roboter</td></tr><tr><td>Carga Máxima</td><td>210 kg</td></tr><tr><td>Controlador</td><td>KRC4</td></tr><tr><td>Protocolo</td><td>OPC-UA / MQTT</td></tr></table></div>
+        <div class="bloco"><h3>Histórico de Alertas</h3><p class="historico"><b>FALHA</b> Temperatura do transformador excedeu 80°C.</p><p class="historico"><b>ATENÇÃO</b> Vibração acima do normal detectada.</p></div>
+      </div>
+    </section>
+    <section class="tela" id="servicos">
+      <div class="mini-topo">Abertura e Gestão de Ordem de Serviço</div>
+      <div class="duas-colunas formulario-area">
+        <form id="form-os" class="bloco">
+          <h2>Nova Ordem de Serviço</h2>
+          <label>Equipamento / Ativo *</label><select required><option value="">Selecione o equipamento...</option><option>R-01 — KUKA KR-210</option><option>P-01 — Prensa Schuler</option></select>
+          <label>Prioridade *</label><select required><option value="">Selecione a prioridade...</option><option>Baixa</option><option>Média</option><option>Urgente</option></select>
+          <label>Nome / Matrícula do Solicitante *</label><input required placeholder="Ex: Carlos Silva (Mat. 4092)">
+          <label>Diagnóstico Inicial *</label><textarea required placeholder="Descreva o problema observado..."></textarea>
+          <button type="submit" class="azul-grande">Emitir Ordem de Serviço</button>
+        </form>
+        <div class="bloco"><h3>Ordens de Serviço Ativas</h3><div class="os-item"><b>IP-041</b><span>ABERTA</span><h4>Prensa Hidráulica Schuler 800T</h4><p>Vazamento identificado no bloco hidráulico.</p></div></div>
+      </div>
+    </section>
+    <section class="tela" id="mural">
+      <div class="mini-topo">Mural de Comunicados &amp; Decisões Operacionais</div>
+      <div class="duas-colunas mural-area">
+        <form id="form-mural" class="bloco">
+          <h2>Registrar Decisão / Comunicado</h2>
+          <label>Título da Diretriz *</label><input required placeholder="Ex: Redirecionamento de lote">
+          <label>Categoria</label><select><option>Decisão de Engenharia</option><option>Segurança</option><option>Manutenção</option></select>
+          <label>Instrução Operacional *</label><textarea required placeholder="Descreva o procedimento..."></textarea>
+          <button type="submit" class="azul-grande">Publicar no Mural da Planta</button>
+        </form>
+        <div class="bloco" id="posts"><h3>Comunicados Recentes</h3><article class="post"><b>Decisão de Engenharia</b><h3>Redirecionamento Temporário de Lote</h3><p>O lote R-01 será enviado para a célula R-05.</p></article><article class="post"><b>Segurança / NR-12</b><h3>Inspeção Obrigatória de Cortinas</h3><p>Antes de retomar a produção, validar os dispositivos.</p></article></div>
+      </div>
+    </section>
+  </main>
+  <script src="script.js"></script>
+</body>
+</html>
